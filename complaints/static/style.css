@@ -1,0 +1,2798 @@
+  .hm-login-page,
+  .hm-login-page * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  .hm-login-page {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: linear-gradient(180deg, #eef1fb 0%, #f3f0fa 100%) !important;
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 16px !important;
+    margin: 0;
+    box-sizing: border-box;
+  }
+
+  .hm-login-page .card {
+    width: 100%;
+    max-width: 490px;
+    padding: 32px 28px;
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: 0 4px 24px rgba(30, 27, 75, 0.08);
+    box-sizing: border-box;
+  }
+
+  .hm-login-page .icon-circle {
+    width: 64px;
+    height: 64px;
+    min-width: 64px;
+    min-height: 64px;
+    border-radius: 50%;
+    background: #4338ca;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  .hm-login-page .icon-circle svg {
+    width: 30px !important;
+    height: 30px !important;
+    min-width: 30px;
+    min-height: 30px;
+    max-width: 30px;
+    max-height: 30px;
+    stroke: #fff;
+    fill: none;
+    display: block;
+    flex-shrink: 0;
+  }
+
+  .hm-login-page h1 {
+    text-align: center;
+    font-size: 30px;
+    font-weight: 800;
+    color: #111827;
+    margin-bottom: 8px;
+  }
+
+  .hm-login-page .subtitle {
+    text-align: center;
+    color: #6b7280;
+    font-size: 15px;
+    margin-bottom: 28px;
+  }
+
+  .hm-login-page .role-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 20px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    margin-bottom: 14px;
+    text-align: left;
+    font-family: inherit;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .hm-login-page .role-btn:hover {
+    transform: translateY(-1px);
+  }
+
+  .hm-login-page .role-btn.admin {
+    background: linear-gradient(90deg, #2563eb, #3b82f6);
+    color: #fff;
+    box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35);
+  }
+
+  .hm-login-page .role-btn.student {
+    background: #fff;
+    color: #6d28d9;
+    border: 1px solid #e5e7eb;
+  }
+
+  .hm-login-page .role-icon {
+    width: 22px;
+    height: 22px;
+    min-width: 22px;
+    min-height: 22px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hm-login-page .role-icon svg {
+    width: 22px !important;
+    height: 22px !important;
+    max-width: 22px;
+    max-height: 22px;
+    display: block;
+    flex-shrink: 0;
+  }
+
+  .hm-login-page .role-text .title {
+    font-weight: 700;
+    font-size: 15px;
+    line-height: 1.3;
+  }
+
+  .hm-login-page .role-text .desc {
+    font-size: 12.5px;
+    font-weight: 500;
+    opacity: 0.9;
+    line-height: 1.3;
+  }
+
+  .hm-login-page .role-btn.student .desc {
+    color: #7c3aed;
+    opacity: 0.75;
+  }
+
+  .hm-login-page .divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 24px 0;
+  }
+
+  .hm-login-page .divider::before,
+  .hm-login-page .divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #e0d9ec;
+  }
+
+  .hm-login-page .divider span {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: #9ca3af;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .hm-login-page .manual-card {
+    background: transparent;
+    padding: 0;
+    margin-top: 4px;
+  }
+
+  .hm-login-page .manual-card h2 {
+    font-size: 19px;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 4px;
+  }
+
+  .hm-login-page .manual-card .sub {
+    color: #6b7280;
+    font-size: 14px;
+    margin-bottom: 22px;
+  }
+
+  .hm-login-page .field {
+    margin-bottom: 18px;
+  }
+
+  .hm-login-page .field label {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #111827;
+    margin-bottom: 8px;
+  }
+
+  .hm-login-page .field input,
+  .hm-login-page .field select {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid #e5e7eb;
+    background: #f9fafb;
+    font-size: 14px;
+    color: #111827;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+
+  .hm-login-page .field input::placeholder {
+    color: #9ca3af;
+  }
+
+  .hm-login-page .field input:focus,
+  .hm-login-page .field select:focus {
+    border-color: #6366f1;
+    background: #fff;
+  }
+
+  .hm-login-page .field select {
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%239ca3af' stroke-width='2' viewBox='0 0 24 24'><polyline points='6 9 12 15 18 9'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    color: #9ca3af;
+    cursor: pointer;
+  }
+
+  .hm-login-page .field select.has-value {
+    color: #111827;
+  }
+
+  .hm-login-page .login-submit {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #4338ca, #4f46e5);
+    color: #fff;
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+    margin-top: 4px;
+    transition: opacity 0.15s ease;
+  }
+
+  .hm-login-page .login-submit:hover {
+    opacity: 0.92;
+  }
+
+
+  .hm-student-login,
+  .hm-student-login * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  .hm-student-login {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: linear-gradient(180deg, #eef1fb 0%, #f3f0fa 100%) !important;
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 16px !important;
+  }
+
+  .hm-student-login .card {
+    width: 100%;
+    max-width: 440px;
+    padding: 36px 32px;
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: 0 4px 24px rgba(30, 27, 75, 0.08);
+  }
+
+  .hm-student-login .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #6b7280;
+    text-decoration: none;
+    margin-bottom: 20px;
+  }
+
+  .hm-student-login .back-link:hover {
+    color: #6d28d9;
+  }
+
+  .hm-student-login .icon-circle {
+    width: 64px;
+    height: 64px;
+    min-width: 64px;
+    min-height: 64px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #7c3aed, #a855f7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    overflow: hidden;
+  }
+
+  .hm-student-login .icon-circle svg {
+    width: 28px !important;
+    height: 28px !important;
+    max-width: 28px;
+    max-height: 28px;
+    stroke: #fff;
+    fill: none;
+    display: block;
+  }
+
+  .hm-student-login h1 {
+    text-align: center;
+    font-size: 26px;
+    font-weight: 800;
+    color: #111827;
+    margin-bottom: 6px;
+  }
+
+  .hm-student-login .subtitle {
+    text-align: center;
+    color: #6b7280;
+    font-size: 14.5px;
+    margin-bottom: 28px;
+  }
+
+  .hm-student-login .badge {
+    display: block;
+    width: fit-content;
+    margin: 0 auto 20px;
+    background: #f5f3ff;
+    color: #7c3aed;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    padding: 6px 14px;
+    border-radius: 999px;
+  }
+
+  .hm-student-login .field {
+    margin-bottom: 18px;
+  }
+
+  .hm-student-login .field label {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #111827;
+    margin-bottom: 8px;
+  }
+
+  .hm-student-login .field input {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid #e5e7eb;
+    background: #f9fafb;
+    font-size: 14px;
+    color: #111827;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+
+  .hm-student-login .field input::placeholder {
+    color: #9ca3af;
+  }
+
+  .hm-student-login .field input:focus {
+    border-color: #7c3aed;
+    background: #fff;
+  }
+
+  .hm-student-login .field-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 22px;
+  }
+
+  .hm-student-login .remember {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    color: #374151;
+  }
+
+  .hm-student-login .remember input {
+    width: 15px;
+    height: 15px;
+    accent-color: #7c3aed;
+  }
+
+  .hm-student-login .forgot {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #7c3aed;
+    text-decoration: none;
+  }
+
+  .hm-student-login .forgot:hover {
+    text-decoration: underline;
+  }
+
+  .hm-student-login .login-submit {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #7c3aed, #a855f7);
+    color: #fff;
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+    transition: opacity 0.15s ease;
+  }
+
+  .hm-student-login .login-submit:hover {
+    opacity: 0.92;
+  }
+
+  .hm-student-login .signup-hint {
+    text-align: center;
+    font-size: 13.5px;
+    color: #6b7280;
+    margin-top: 20px;
+  }
+
+  .hm-student-login .signup-hint a {
+    color: #7c3aed;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .hm-student-login .signup-hint a:hover {
+    text-decoration: underline;
+  }
+
+  .hm-student-login .error-msg {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #b91c1c;
+    font-size: 13.5px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    margin-bottom: 18px;
+  }
+
+  .hm-login-page .password-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .hm-login-page .password-wrapper input {
+    width: 100%;
+    padding-right: 44px;
+  }
+
+  .hm-login-page .toggle-password {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #6b7280;
+    border-radius: 4px;
+    transition: color 0.15s ease;
+    z-index: 2;
+  }
+
+  .hm-login-page .toggle-password:hover {
+    color: #374151;
+  }
+
+  .hm-login-page .toggle-password:focus-visible {
+    outline: 2px solid #4338ca;
+    outline-offset: 2px;
+  }
+
+  .hm-login-page .eye-icon {
+    width: 20px;
+    height: 20px;
+    display: block;
+  }
+
+
+  .field-error {
+    font-size: 12.5px;
+    color: #dc2626;
+    margin-top: 6px;
+    display: none;
+  }
+
+  .field-error.show {
+    display: block;
+  }
+
+
+
+
+
+  .hm-student-login .password-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .hm-student-login .password-wrapper input {
+    width: 100%;
+    padding-right: 44px;
+  }
+
+  .hm-student-login .toggle-password {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #6b7280;
+    border-radius: 4px;
+    transition: color 0.15s ease;
+    z-index: 2;
+  }
+
+  .hm-student-login .toggle-password:hover {
+    color: #374151;
+  }
+
+  .hm-student-login .toggle-password:focus-visible {
+    outline: 2px solid #4338ca;
+    outline-offset: 2px;
+  }
+
+  .hm-student-login .eye-icon {
+    width: 20px;
+    height: 20px;
+    display: block;
+  }
+
+  /* admin css */
+  .hm-admin-login,
+  .hm-admin-login * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  .hm-admin-login {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: linear-gradient(180deg, #eef1fb 0%, #f3f0fa 100%) !important;
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 16px !important;
+  }
+
+  .hm-admin-login .card {
+    width: 100%;
+    max-width: 440px;
+    padding: 36px 32px;
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: 0 4px 24px rgba(30, 27, 75, 0.08);
+  }
+
+  .hm-admin-login .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #6b7280;
+    text-decoration: none;
+    margin-bottom: 20px;
+  }
+
+  .hm-admin-login .back-link:hover {
+    color: #4338ca;
+  }
+
+  .hm-admin-login .icon-circle {
+    width: 64px;
+    height: 64px;
+    min-width: 64px;
+    min-height: 64px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #2563eb, #4338ca);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    overflow: hidden;
+  }
+
+  .hm-admin-login .icon-circle svg {
+    width: 28px !important;
+    height: 28px !important;
+    max-width: 28px;
+    max-height: 28px;
+    stroke: #fff;
+    fill: none;
+    display: block;
+  }
+
+  .hm-admin-login h1 {
+    text-align: center;
+    font-size: 26px;
+    font-weight: 800;
+    color: #111827;
+    margin-bottom: 6px;
+  }
+
+  .hm-admin-login .subtitle {
+    text-align: center;
+    color: #6b7280;
+    font-size: 14.5px;
+    margin-bottom: 28px;
+  }
+
+  .hm-admin-login .badge {
+    display: block;
+    width: fit-content;
+    margin: 0 auto 20px;
+    background: #eff4ff;
+    color: #2563eb;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    padding: 6px 14px;
+    border-radius: 999px;
+  }
+
+  .hm-admin-login .field {
+    margin-bottom: 18px;
+  }
+
+  .hm-admin-login .field label {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #111827;
+    margin-bottom: 8px;
+  }
+
+  .hm-admin-login .field input {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid #e5e7eb;
+    background: #f9fafb;
+    font-size: 14px;
+    color: #111827;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+
+  .hm-admin-login .field input::placeholder {
+    color: #9ca3af;
+  }
+
+  .hm-admin-login .field input:focus {
+    border-color: #4338ca;
+    background: #fff;
+  }
+
+  .hm-admin-login .field-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 22px;
+  }
+
+  .hm-admin-login .remember {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    color: #374151;
+  }
+
+  .hm-admin-login .remember input {
+    width: 15px;
+    height: 15px;
+    accent-color: #4338ca;
+  }
+
+  .hm-admin-login .forgot {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #4338ca;
+    text-decoration: none;
+  }
+
+  .hm-admin-login .forgot:hover {
+    text-decoration: underline;
+  }
+
+  .hm-admin-login .login-submit {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #2563eb, #4338ca);
+    color: #fff;
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+    transition: opacity 0.15s ease;
+  }
+
+  .hm-admin-login .login-submit:hover {
+    opacity: 0.92;
+  }
+
+  .hm-admin-login .error-msg {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #b91c1c;
+    font-size: 13.5px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    margin-bottom: 18px;
+  }
+
+  .hm-admin-login .password-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .hm-admin-login .password-wrapper input {
+    width: 100%;
+    padding-right: 44px;
+  }
+
+  .hm-admin-login .toggle-password {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #6b7280;
+    border-radius: 4px;
+    transition: color 0.15s ease;
+    z-index: 2;
+  }
+
+  .hm-admin-login .toggle-password:hover {
+    color: #374151;
+  }
+
+  .hm-admin-login .toggle-password:focus-visible {
+    outline: 2px solid #4338ca;
+    outline-offset: 2px;
+  }
+
+  .hm-admin-login .eye-icon {
+    width: 20px;
+    height: 20px;
+    display: block;
+  }
+
+  /* student dashboard */
+
+  .hm-sdash,
+  .hm-sdash * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  .hm-sdash {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: linear-gradient(180deg, #eef1fb 0%, #f3f0fa 100%) !important;
+    min-height: 100vh;
+    width: 100%;
+    padding: 32px 24px 60px;
+  }
+
+  .hm-sdash .wrap {
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .hm-sdash .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .hm-sdash .topbar-left h1 {
+    font-size: 24px;
+    font-weight: 800;
+    color: #111827;
+    margin-bottom: 4px;
+  }
+
+  .hm-sdash .topbar-left p {
+    font-size: 14px;
+    color: #6b7280;
+  }
+
+  .hm-sdash .topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .hm-sdash .student-chip {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #fff;
+    padding: 8px 16px 8px 8px;
+    border-radius: 999px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  }
+
+  .hm-sdash .student-chip .avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #7c3aed, #a855f7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .hm-sdash .student-chip .name {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #111827;
+  }
+
+  .hm-sdash .student-chip .role {
+    font-size: 11.5px;
+    color: #6b7280;
+  }
+
+  .hm-sdash .logout-btn {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    color: #374151;
+    font-size: 13.5px;
+    font-weight: 600;
+    padding: 9px 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 0.15s ease;
+  }
+
+  .hm-sdash .logout-btn:hover {
+    background: #f9fafb;
+  }
+
+  /* New complaint CTA banner */
+  .hm-sdash .cta-banner {
+    background: linear-gradient(90deg, #7c3aed, #a855f7);
+    border-radius: 18px;
+    padding: 26px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 24px;
+    box-shadow: 0 8px 20px rgba(124, 58, 237, 0.25);
+  }
+
+  .hm-sdash .cta-banner h2 {
+    color: #fff;
+    font-size: 19px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .hm-sdash .cta-banner p {
+    color: #ede9fe;
+    font-size: 13.5px;
+  }
+
+  .hm-sdash .cta-btn {
+    background: #fff;
+    color: #7c3aed;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 12px 22px;
+    border-radius: 10px;
+    text-decoration: none;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: opacity 0.15s ease;
+  }
+
+  .hm-sdash .cta-btn:hover {
+    opacity: 0.9;
+  }
+
+  /* Stat cards */
+  .hm-sdash .stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 28px;
+  }
+
+  .hm-sdash .stat-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 20px 22px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  }
+
+  .hm-sdash .stat-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+  }
+
+  .hm-sdash .stat-icon svg {
+    width: 18px !important;
+    height: 18px !important;
+    display: block;
+  }
+
+  .hm-sdash .stat-icon.total {
+    background: #f5f3ff;
+  }
+
+  .hm-sdash .stat-icon.total svg {
+    stroke: #7c3aed;
+  }
+
+  .hm-sdash .stat-icon.pending {
+    background: #fff7ed;
+  }
+
+  .hm-sdash .stat-icon.pending svg {
+    stroke: #ea580c;
+  }
+
+  .hm-sdash .stat-icon.resolved {
+    background: #f0fdf4;
+  }
+
+  .hm-sdash .stat-icon.resolved svg {
+    stroke: #16a34a;
+  }
+
+  .hm-sdash .stat-value {
+    font-size: 26px;
+    font-weight: 800;
+    color: #111827;
+    margin-bottom: 2px;
+  }
+
+  .hm-sdash .stat-label {
+    font-size: 13px;
+    color: #6b7280;
+    font-weight: 500;
+  }
+
+  /* Panel */
+  .hm-sdash .panel {
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    overflow: hidden;
+  }
+
+  .hm-sdash .panel-head {
+    padding: 22px 24px;
+    border-bottom: 1px solid #f1f2f6;
+  }
+
+  .hm-sdash .panel-head h2 {
+    font-size: 17px;
+    font-weight: 700;
+    color: #111827;
+  }
+
+  .hm-sdash .complaint-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 24px;
+    border-bottom: 1px solid #f5f5f8;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .hm-sdash .complaint-item:last-child {
+    border-bottom: none;
+  }
+
+  .hm-sdash .complaint-info .title {
+    font-size: 14.5px;
+    font-weight: 600;
+    color: #111827;
+    margin-bottom: 4px;
+  }
+
+  .hm-sdash .complaint-info .meta {
+    font-size: 12.5px;
+    color: #6b7280;
+  }
+
+  .hm-sdash .status-pill {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .hm-sdash .status-pill.pending {
+    background: #fff7ed;
+    color: #c2410c;
+  }
+
+  .hm-sdash .status-pill.in_progress {
+    background: #eff6ff;
+    color: #1d4ed8;
+  }
+
+  .hm-sdash .status-pill.resolved {
+    background: #f0fdf4;
+    color: #15803d;
+  }
+
+  .hm-sdash .empty-state {
+    padding: 60px 24px;
+    text-align: center;
+    color: #9ca3af;
+    font-size: 14px;
+  }
+
+  @media (max-width: 700px) {
+    .hm-sdash .stats-row {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* admin dashboard */
+
+
+  .hm-dash,
+  .hm-dash * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  .hm-dash {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: linear-gradient(180deg, #eef1fb 0%, #f3f0fa 100%) !important;
+    min-height: 100vh;
+    width: 100%;
+    padding: 32px 24px 60px;
+  }
+
+  .hm-dash .wrap {
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+
+  /* Top bar */
+  .hm-dash .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .hm-dash .topbar-left h1 {
+    font-size: 24px;
+    font-weight: 800;
+    color: #111827;
+    margin-bottom: 4px;
+  }
+
+  .hm-dash .topbar-left p {
+    font-size: 14px;
+    color: #6b7280;
+  }
+
+  .hm-dash .topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .hm-dash .admin-chip {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #fff;
+    padding: 8px 16px 8px 8px;
+    border-radius: 999px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  }
+
+  .hm-dash .admin-chip .avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #2563eb, #4338ca);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .hm-dash .admin-chip .name {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #111827;
+  }
+
+  .hm-dash .admin-chip .role {
+    font-size: 11.5px;
+    color: #6b7280;
+  }
+
+  .hm-dash .logout-btn {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    color: #374151;
+    font-size: 13.5px;
+    font-weight: 600;
+    padding: 9px 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 0.15s ease;
+  }
+
+  .hm-dash .logout-btn:hover {
+    background: #f9fafb;
+  }
+
+  /* Stat cards */
+  .hm-dash .stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 28px;
+  }
+
+  .hm-dash .stat-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 20px 22px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  }
+
+  .hm-dash .stat-card .stat-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+
+  .hm-dash .stat-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hm-dash .stat-icon svg {
+    width: 18px !important;
+    height: 18px !important;
+    display: block;
+  }
+
+  .hm-dash .stat-icon.total {
+    background: #eef2ff;
+  }
+
+  .hm-dash .stat-icon.total svg {
+    stroke: #4338ca;
+  }
+
+  .hm-dash .stat-icon.pending {
+    background: #fff7ed;
+  }
+
+  .hm-dash .stat-icon.pending svg {
+    stroke: #ea580c;
+  }
+
+  .hm-dash .stat-icon.progress {
+    background: #eff6ff;
+  }
+
+  .hm-dash .stat-icon.progress svg {
+    stroke: #2563eb;
+  }
+
+  .hm-dash .stat-icon.resolved {
+    background: #f0fdf4;
+  }
+
+  .hm-dash .stat-icon.resolved svg {
+    stroke: #16a34a;
+  }
+
+  .hm-dash .stat-value {
+    font-size: 26px;
+    font-weight: 800;
+    color: #111827;
+    margin-bottom: 2px;
+  }
+
+  .hm-dash .stat-label {
+    font-size: 13px;
+    color: #6b7280;
+    font-weight: 500;
+  }
+
+  /* Panel */
+  .hm-dash .panel {
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    overflow: hidden;
+  }
+
+  .hm-dash .panel-head {
+    padding: 22px 24px;
+    border-bottom: 1px solid #f1f2f6;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  .hm-dash .panel-head h2 {
+    font-size: 17px;
+    font-weight: 700;
+    color: #111827;
+  }
+
+  .hm-dash .filters {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .hm-dash .filters input[type="text"] {
+    padding: 9px 14px;
+    border-radius: 9px;
+    border: 1px solid #e5e7eb;
+    background: #f9fafb;
+    font-size: 13.5px;
+    outline: none;
+    min-width: 200px;
+  }
+
+  .hm-dash .filters select {
+    padding: 9px 14px;
+    border-radius: 9px;
+    border: 1px solid #e5e7eb;
+    background: #f9fafb;
+    font-size: 13.5px;
+    outline: none;
+    cursor: pointer;
+  }
+
+  .hm-dash table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .hm-dash thead th {
+    text-align: left;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    color: #6b7280;
+    text-transform: uppercase;
+    padding: 14px 24px;
+    background: #fafafc;
+    border-bottom: 1px solid #f1f2f6;
+  }
+
+  .hm-dash tbody td {
+    padding: 16px 24px;
+    font-size: 13.5px;
+    color: #374151;
+    border-bottom: 1px solid #f5f5f8;
+    vertical-align: middle;
+  }
+
+  .hm-dash tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  .hm-dash tbody tr:hover {
+    background: #fafafc;
+  }
+
+  .hm-dash .student-cell {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .hm-dash .student-cell .initials {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #ede9fe;
+    color: #6d28d9;
+    font-size: 11.5px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .hm-dash .complaint-title {
+    font-weight: 600;
+    color: #111827;
+  }
+
+  .hm-dash .status-pill {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .hm-dash .status-pill.pending {
+    background: #fff7ed;
+    color: #c2410c;
+  }
+
+  .hm-dash .status-pill.in_progress {
+    background: #eff6ff;
+    color: #1d4ed8;
+  }
+
+  .hm-dash .status-pill.resolved {
+    background: #f0fdf4;
+    color: #15803d;
+  }
+
+  .hm-dash .status-select {
+    padding: 6px 10px;
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+    font-size: 12.5px;
+    background: #fff;
+    cursor: pointer;
+  }
+
+  .hm-dash .empty-state {
+    padding: 60px 24px;
+    text-align: center;
+    color: #9ca3af;
+    font-size: 14px;
+  }
+
+  @media (max-width: 900px) {
+    .hm-dash .stats-row {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hm-dash table {
+      display: block;
+      overflow-x: auto;
+    }
+  }
+
+  /* Contact Messages */
+
+  .messages-panel {
+    margin-top: 30px;
+  }
+
+  .messages-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .message-card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    padding: 20px;
+    transition: .25s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, .05);
+  }
+
+  .message-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .08);
+  }
+
+  .message-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+  }
+
+  .user-info {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .user-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #4f46e5, #7c3aed);
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 700;
+    font-size: 18px;
+  }
+
+  .user-info h4 {
+    margin: 0;
+    color: #1f2937;
+    font-size: 17px;
+  }
+
+  .user-info span {
+    color: #6b7280;
+    font-size: 14px;
+  }
+
+  .message-header small {
+    color: #9ca3af;
+    font-size: 13px;
+  }
+
+  .message-subject {
+    margin: 8px 0;
+    color: #4f46e5;
+    font-size: 15px;
+  }
+
+  .message-text {
+    margin: 0;
+    line-height: 1.7;
+    color: #374151;
+    background: #f9fafb;
+    padding: 15px;
+    border-radius: 10px;
+    border-left: 4px solid #4f46e5;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  /* raise complaint */
+
+  .hm-raise,
+  .hm-raise * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  .hm-raise {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: linear-gradient(180deg, #eef1fb 0%, #f3f0fa 100%) !important;
+    min-height: 100vh;
+    width: 100%;
+    padding: 40px 16px;
+    display: flex;
+    justify-content: center;
+  }
+
+  .hm-raise .wrap {
+    width: 100%;
+    max-width: 620px;
+  }
+
+  .hm-raise .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #6b7280;
+    text-decoration: none;
+    margin-bottom: 20px;
+  }
+
+  .hm-raise .back-link:hover {
+    color: #7c3aed;
+  }
+
+  .hm-raise .card {
+    background: #fff;
+    border-radius: 20px;
+    padding: 32px 30px;
+    box-shadow: 0 4px 24px rgba(30, 27, 75, 0.08);
+  }
+
+  .hm-raise h1 {
+    font-size: 22px;
+    font-weight: 800;
+    color: #111827;
+    margin-bottom: 6px;
+  }
+
+  .hm-raise .subtitle {
+    font-size: 14px;
+    color: #6b7280;
+    margin-bottom: 26px;
+  }
+
+  .hm-raise .field {
+    margin-bottom: 18px;
+  }
+
+  .hm-raise .field label {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #111827;
+    margin-bottom: 8px;
+  }
+
+  .hm-raise .field input,
+  .hm-raise .field select,
+  .hm-raise .field textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid #e5e7eb;
+    background: #f9fafb;
+    font-size: 14px;
+    color: #111827;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+
+  .hm-raise .field textarea {
+    resize: vertical;
+    min-height: 120px;
+  }
+
+  .hm-raise .field input::placeholder,
+  .hm-raise .field textarea::placeholder {
+    color: #9ca3af;
+  }
+
+  .hm-raise .field input:focus,
+  .hm-raise .field select:focus,
+  .hm-raise .field textarea:focus {
+    border-color: #7c3aed;
+    background: #fff;
+  }
+
+  .hm-raise .field select {
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%239ca3af' stroke-width='2' viewBox='0 0 24 24'><polyline points='6 9 12 15 18 9'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    cursor: pointer;
+  }
+
+  .hm-raise .row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .hm-raise .actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 8px;
+  }
+
+  .hm-raise .btn-submit {
+    flex: 1;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #7c3aed, #a855f7);
+    color: #fff;
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+    transition: opacity 0.15s ease;
+  }
+
+  .hm-raise .btn-submit:hover {
+    opacity: 0.92;
+  }
+
+  .hm-raise .btn-cancel {
+    padding: 14px 22px;
+    border-radius: 10px;
+    border: 1px solid #e5e7eb;
+    background: #fff;
+    color: #374151;
+    font-weight: 600;
+    font-size: 14.5px;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s ease;
+  }
+
+  .hm-raise .btn-cancel:hover {
+    background: #f9fafb;
+  }
+
+  .hm-raise .error-msg {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #b91c1c;
+    font-size: 13.5px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    margin-bottom: 18px;
+  }
+
+  @media (max-width: 500px) {
+    .hm-raise .row-2 {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* my complaints  */
+
+  .hm-mycomplaints,
+  .hm-mycomplaints * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  .hm-mycomplaints {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: linear-gradient(180deg, #eef1fb 0%, #f3f0fa 100%) !important;
+    min-height: 100vh;
+    width: 100%;
+    padding: 32px 24px 60px;
+  }
+
+  .hm-mycomplaints .wrap {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .hm-mycomplaints .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  .hm-mycomplaints .topbar h1 {
+    font-size: 22px;
+    font-weight: 800;
+    color: #111827;
+    margin-bottom: 4px;
+  }
+
+  .hm-mycomplaints .topbar p {
+    font-size: 13.5px;
+    color: #6b7280;
+  }
+
+  .hm-mycomplaints .new-btn {
+    background: linear-gradient(90deg, #7c3aed, #a855f7);
+    color: #fff;
+    font-weight: 700;
+    font-size: 13.5px;
+    padding: 11px 18px;
+    border-radius: 10px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+  }
+
+  .hm-mycomplaints .new-btn:hover {
+    opacity: 0.92;
+  }
+
+  .hm-mycomplaints .panel {
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    overflow: hidden;
+  }
+
+  .hm-mycomplaints .complaint-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 22px;
+    border-bottom: 1px solid #f5f5f8;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .hm-mycomplaints .complaint-item:last-child {
+    border-bottom: none;
+  }
+
+  .hm-mycomplaints .complaint-info {
+    flex: 1;
+    min-width: 200px;
+  }
+
+  .hm-mycomplaints .complaint-info .title {
+    font-size: 14.5px;
+    font-weight: 600;
+    color: #111827;
+    margin-bottom: 4px;
+  }
+
+  .hm-mycomplaints .complaint-info .meta {
+    font-size: 12.5px;
+    color: #6b7280;
+  }
+
+  .hm-mycomplaints .row-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .hm-mycomplaints .status-pill {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .hm-mycomplaints .status-pill.pending {
+    background: #fff7ed;
+    color: #c2410c;
+  }
+
+  .hm-mycomplaints .status-pill.in_progress {
+    background: #eff6ff;
+    color: #1d4ed8;
+  }
+
+  .hm-mycomplaints .status-pill.resolved {
+    background: #f0fdf4;
+    color: #15803d;
+  }
+
+  .hm-mycomplaints .icon-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.15s ease;
+  }
+
+  .hm-mycomplaints .icon-btn svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .hm-mycomplaints .icon-btn.edit svg {
+    stroke: #4338ca;
+  }
+
+  .hm-mycomplaints .icon-btn.edit:hover {
+    background: #eef2ff;
+  }
+
+  .hm-mycomplaints .icon-btn.delete svg {
+    stroke: #dc2626;
+  }
+
+  .hm-mycomplaints .icon-btn.delete:hover {
+    background: #fef2f2;
+  }
+
+  .hm-mycomplaints .icon-btn.disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+
+  .hm-mycomplaints .empty-state {
+    padding: 60px 24px;
+    text-align: center;
+    color: #9ca3af;
+    font-size: 14px;
+  }
+
+  .hm-mycomplaints .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #6b7280;
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 500;
+    margin-bottom: 20px;
+  }
+
+  .hm-mycomplaints .back-link:hover {
+    color: #7c3aed;
+  }
+
+  .hm-mycomplaints .back-link svg {
+    stroke: currentColor;
+  }
+
+  .hm-mycomplaints .card {
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    padding: 28px;
+  }
+
+  .hm-mycomplaints .card-header-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  .hm-mycomplaints .card-header-row h1 {
+    font-size: 22px;
+    font-weight: 800;
+    color: #111827;
+    margin-bottom: 4px;
+  }
+
+  .hm-mycomplaints .card-header-row .subtitle {
+    font-size: 13.5px;
+    color: #6b7280;
+  }
+
+  .hm-mycomplaints .panel {
+    border: 1px solid #f0f0f3;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  /* delete complaint */
+
+
+  .hm-delete,
+  .hm-delete * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  .hm-delete {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: linear-gradient(180deg, #eef1fb 0%, #f3f0fa 100%) !important;
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 16px;
+  }
+
+  .hm-delete .card {
+    width: 100%;
+    max-width: 420px;
+    background: #fff;
+    border-radius: 20px;
+    padding: 34px 30px;
+    box-shadow: 0 4px 24px rgba(30, 27, 75, 0.08);
+    text-align: center;
+  }
+
+  .hm-delete .icon-circle {
+    width: 60px;
+    height: 60px;
+    min-width: 60px;
+    min-height: 60px;
+    border-radius: 50%;
+    background: #fef2f2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+  }
+
+  .hm-delete .icon-circle svg {
+    width: 26px !important;
+    height: 26px !important;
+    max-width: 26px;
+    max-height: 26px;
+    stroke: #dc2626;
+    display: block;
+  }
+
+  .hm-delete h1 {
+    font-size: 19px;
+    font-weight: 800;
+    color: #111827;
+    margin-bottom: 10px;
+  }
+
+  .hm-delete p {
+    font-size: 14px;
+    color: #6b7280;
+    line-height: 1.5;
+    margin-bottom: 26px;
+  }
+
+  .hm-delete .complaint-name {
+    font-weight: 700;
+    color: #111827;
+  }
+
+  .hm-delete .actions {
+    display: flex;
+    gap: 12px;
+  }
+
+  .hm-delete .btn-cancel {
+    flex: 1;
+    padding: 13px;
+    border-radius: 10px;
+    border: 1px solid #e5e7eb;
+    background: #fff;
+    color: #374151;
+    font-weight: 600;
+    font-size: 14.5px;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s ease;
+  }
+
+  .hm-delete .btn-cancel:hover {
+    background: #f9fafb;
+  }
+
+  .hm-delete .btn-delete {
+    flex: 1;
+    padding: 13px;
+    border: none;
+    border-radius: 10px;
+    background: #dc2626;
+    color: #fff;
+    font-weight: 700;
+    font-size: 14.5px;
+    cursor: pointer;
+    transition: opacity 0.15s ease;
+  }
+
+  .hm-delete .btn-delete:hover {
+    opacity: 0.9;
+  }
+
+  /* profile */
+
+  .hm-profile,
+  .hm-profile * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  .hm-profile {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: linear-gradient(180deg, #eef1fb 0%, #f3f0fa 100%) !important;
+    min-height: 100vh;
+    width: 100%;
+    padding: 40px 16px;
+    display: flex;
+    justify-content: center;
+  }
+
+  .hm-profile .wrap {
+    width: 100%;
+    max-width: 560px;
+  }
+
+  .hm-profile .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #6b7280;
+    text-decoration: none;
+    margin-bottom: 20px;
+  }
+
+  .hm-profile .back-link:hover {
+    color: #4338ca;
+  }
+
+  .hm-profile .card {
+    background: #fff;
+    border-radius: 20px;
+    padding: 32px 30px;
+    box-shadow: 0 4px 24px rgba(30, 27, 75, 0.08);
+  }
+
+  .hm-profile .profile-head {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 28px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid #f1f2f6;
+  }
+
+  .hm-profile .avatar {
+    width: 60px;
+    height: 60px;
+    min-width: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #4338ca, #7c3aed);
+    color: #fff;
+    font-size: 22px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hm-profile .profile-head h1 {
+    font-size: 19px;
+    font-weight: 800;
+    color: #111827;
+    margin-bottom: 4px;
+  }
+
+  .hm-profile .role-badge {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: #eef2ff;
+    color: #4338ca;
+    text-transform: uppercase;
+  }
+
+  .hm-profile .field {
+    margin-bottom: 18px;
+  }
+
+  .hm-profile .row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .hm-profile .field label {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #111827;
+    margin-bottom: 8px;
+  }
+
+  .hm-profile .field input {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid #e5e7eb;
+    background: #f9fafb;
+    font-size: 14px;
+    color: #111827;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+
+  .hm-profile .field input:focus {
+    border-color: #4338ca;
+    background: #fff;
+  }
+
+  .hm-profile .field input:disabled {
+    color: #9ca3af;
+    cursor: not-allowed;
+  }
+
+  .hm-profile .divider-label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: #9ca3af;
+    text-transform: uppercase;
+    margin: 26px 0 16px;
+  }
+
+  .hm-profile .btn-save {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #4338ca, #4f46e5);
+    color: #fff;
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+    margin-top: 4px;
+    transition: opacity 0.15s ease;
+  }
+
+  .hm-profile .btn-save:hover {
+    opacity: 0.92;
+  }
+
+  .hm-profile .success-msg {
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    color: #15803d;
+    font-size: 13.5px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    margin-bottom: 18px;
+  }
+
+  .hm-profile .change-pw-link {
+    display: block;
+    text-align: center;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #4338ca;
+    text-decoration: none;
+    margin-top: 20px;
+  }
+
+  .hm-profile .change-pw-link:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 480px) {
+    .hm-profile .row-2 {
+      grid-template-columns: 1fr;
+    }
+  }
+
+
+  /* complaint_edit */
+
+
+  .hm-editc,
+  .hm-editc * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  .hm-editc {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: linear-gradient(180deg, #eef1fb 0%, #f3f0fa 100%) !important;
+    min-height: 100vh;
+    width: 100%;
+    padding: 40px 16px;
+    display: flex;
+    justify-content: center;
+  }
+
+  .hm-editc .wrap {
+    width: 100%;
+    max-width: 620px;
+  }
+
+  .hm-editc .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #6b7280;
+    text-decoration: none;
+    margin-bottom: 20px;
+  }
+
+  .hm-editc .back-link:hover {
+    color: #4338ca;
+  }
+
+  .hm-editc .card {
+    background: #fff;
+    border-radius: 20px;
+    padding: 32px 30px;
+    box-shadow: 0 4px 24px rgba(30, 27, 75, 0.08);
+  }
+
+  .hm-editc .head-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 26px;
+  }
+
+  .hm-editc h1 {
+    font-size: 22px;
+    font-weight: 800;
+    color: #111827;
+    margin-bottom: 6px;
+  }
+
+  .hm-editc .subtitle {
+    font-size: 14px;
+    color: #6b7280;
+  }
+
+  .hm-editc .status-pill {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .hm-editc .status-pill.pending {
+    background: #fff7ed;
+    color: #c2410c;
+  }
+
+  .hm-editc .status-pill.in_progress {
+    background: #eff6ff;
+    color: #1d4ed8;
+  }
+
+  .hm-editc .status-pill.resolved {
+    background: #f0fdf4;
+    color: #15803d;
+  }
+
+  .hm-editc .field {
+    margin-bottom: 18px;
+  }
+
+  .hm-editc .field label {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #111827;
+    margin-bottom: 8px;
+  }
+
+  .hm-editc .field input,
+  .hm-editc .field select,
+  .hm-editc .field textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid #e5e7eb;
+    background: #f9fafb;
+    font-size: 14px;
+    color: #111827;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+
+  .hm-editc .field textarea {
+    resize: vertical;
+    min-height: 120px;
+  }
+
+  .hm-editc .field input:focus,
+  .hm-editc .field select:focus,
+  .hm-editc .field textarea:focus {
+    border-color: #4338ca;
+    background: #fff;
+  }
+
+  .hm-editc .field select {
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%239ca3af' stroke-width='2' viewBox='0 0 24 24'><polyline points='6 9 12 15 18 9'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    cursor: pointer;
+  }
+
+  .hm-editc .row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .hm-editc .actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 8px;
+  }
+
+  .hm-editc .btn-submit {
+    flex: 1;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #4338ca, #4f46e5);
+    color: #fff;
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+    transition: opacity 0.15s ease;
+  }
+
+  .hm-editc .btn-submit:hover {
+    opacity: 0.92;
+  }
+
+  .hm-editc .btn-cancel {
+    padding: 14px 22px;
+    border-radius: 10px;
+    border: 1px solid #e5e7eb;
+    background: #fff;
+    color: #374151;
+    font-weight: 600;
+    font-size: 14.5px;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s ease;
+  }
+
+  .hm-editc .btn-cancel:hover {
+    background: #f9fafb;
+  }
+
+  .hm-editc .error-msg {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #b91c1c;
+    font-size: 13.5px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    margin-bottom: 18px;
+  }
+
+  @media (max-width: 500px) {
+    .hm-editc .row-2 {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* complaint */
+  .hm-detail,
+  .hm-detail * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  .hm-detail {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: linear-gradient(180deg, #eef1fb 0%, #f3f0fa 100%) !important;
+    min-height: 100vh;
+    width: 100%;
+    padding: 40px 16px;
+    display: flex;
+    justify-content: center;
+  }
+
+  .hm-detail .wrap {
+    width: 100%;
+    max-width: 620px;
+  }
+
+  .hm-detail .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #6b7280;
+    text-decoration: none;
+    margin-bottom: 20px;
+  }
+
+  .hm-detail .back-link:hover {
+    color: #4338ca;
+  }
+
+  .hm-detail .card {
+    background: #fff;
+    border-radius: 20px;
+    padding: 32px 30px;
+    box-shadow: 0 4px 24px rgba(30, 27, 75, 0.08);
+  }
+
+  .hm-detail .head-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 6px;
+  }
+
+  .hm-detail h1 {
+    font-size: 21px;
+    font-weight: 800;
+    color: #111827;
+  }
+
+  .hm-detail .status-pill {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .hm-detail .status-pill.pending {
+    background: #fff7ed;
+    color: #c2410c;
+  }
+
+  .hm-detail .status-pill.in-progress {
+    background: #eff6ff;
+    color: #1d4ed8;
+  }
+
+  .hm-detail .status-pill.resolved {
+    background: #f0fdf4;
+    color: #15803d;
+  }
+
+  .hm-detail .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    font-size: 13px;
+    color: #6b7280;
+    margin-bottom: 24px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #f1f2f6;
+  }
+
+  .hm-detail .section-label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: #9ca3af;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .hm-detail .description {
+    font-size: 14.5px;
+    color: #374151;
+    line-height: 1.6;
+    margin-bottom: 26px;
+  }
+
+  .hm-detail .actions {
+    display: flex;
+    gap: 12px;
+  }
+
+  .hm-detail .btn-edit {
+    flex: 1;
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    background: linear-gradient(90deg, #4338ca, #4f46e5);
+    color: #fff;
+    font-weight: 700;
+    font-size: 14px;
+    text-decoration: none;
+    text-align: center;
+  }
+
+  .hm-detail .btn-delete {
+    flex: 1;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #fecaca;
+    background: #fff;
+    color: #dc2626;
+    font-weight: 700;
+    font-size: 14px;
+    text-decoration: none;
+    text-align: center;
+  }
+
+  /* password change  */
+
+
+  .hm-pwchange,
+  .hm-pwchange * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  .hm-pwchange {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: linear-gradient(180deg, #eef1fb 0%, #f3f0fa 100%) !important;
+    min-height: 100vh;
+    width: 100%;
+    padding: 40px 16px;
+    display: flex;
+    justify-content: center;
+  }
+
+  .hm-pwchange .wrap {
+    width: 100%;
+    max-width: 480px;
+  }
+
+  .hm-pwchange .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #6b7280;
+    text-decoration: none;
+    margin-bottom: 20px;
+  }
+
+  .hm-pwchange .back-link:hover {
+    color: #4338ca;
+  }
+
+  .hm-pwchange .card {
+    background: #fff;
+    border-radius: 20px;
+    padding: 32px 30px;
+    box-shadow: 0 4px 24px rgba(30, 27, 75, 0.08);
+  }
+
+  .hm-pwchange h1 {
+    font-size: 21px;
+    font-weight: 800;
+    color: #111827;
+    margin-bottom: 6px;
+  }
+
+  .hm-pwchange .subtitle {
+    font-size: 14px;
+    color: #6b7280;
+    margin-bottom: 24px;
+  }
+
+  .hm-pwchange .field {
+    margin-bottom: 18px;
+  }
+
+  .hm-pwchange .field label {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #111827;
+    margin-bottom: 8px;
+  }
+
+  .hm-pwchange .field input {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid #e5e7eb;
+    background: #f9fafb;
+    font-size: 14px;
+    color: #111827;
+    font-family: inherit;
+    outline: none;
+  }
+
+  .hm-pwchange .field input:focus {
+    border-color: #4338ca;
+    background: #fff;
+  }
+
+  .hm-pwchange .field .helptext {
+    font-size: 12px;
+    color: #9ca3af;
+    margin-top: 6px;
+  }
+
+  .hm-pwchange .field ul.helptext {
+    list-style: disc;
+    padding-left: 18px;
+  }
+
+  .hm-pwchange .field .errorlist {
+    list-style: none;
+    margin-top: 6px;
+  }
+
+  .hm-pwchange .field .errorlist li {
+    font-size: 12.5px;
+    color: #dc2626;
+  }
+
+  .hm-pwchange .btn-submit {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #4338ca, #4f46e5);
+    color: #fff;
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+    margin-top: 4px;
+  }
+
+  .hm-pwchange .btn-submit:hover {
+    opacity: 0.92;
+  }
+
+  /* passchangedone */
+
+
+  .hm-pwdone {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: linear-gradient(180deg, #eef1fb 0%, #f3f0fa 100%) !important;
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 16px;
+  }
+
+  .hm-pwdone .card {
+    background: #fff;
+    border-radius: 20px;
+    padding: 36px 30px;
+    box-shadow: 0 4px 24px rgba(30, 27, 75, 0.08);
+    text-align: center;
+    max-width: 420px;
+    width: 100%;
+  }
+
+  .hm-pwdone .icon-circle {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: #f0fdf4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+  }
+
+  .hm-pwdone .icon-circle svg {
+    width: 26px;
+    height: 26px;
+    stroke: #16a34a;
+  }
+
+  .hm-pwdone h1 {
+    font-size: 19px;
+    font-weight: 800;
+    color: #111827;
+    margin-bottom: 10px;
+  }
+
+  .hm-pwdone p {
+    font-size: 14px;
+    color: #6b7280;
+    margin-bottom: 24px;
+  }
+
+  .hm-pwdone a {
+    display: inline-block;
+    padding: 12px 24px;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #4338ca, #4f46e5);
+    color: #fff;
+    font-weight: 700;
+    font-size: 14px;
+    text-decoration: none;
+  }
+
+  .dropdown-menu {
+    color: #111827;
+  }
+
+  .dropdown-item {
+    color: #111827 !important;
+    white-space: normal;
+  }
+
+  .dropdown-item:hover {
+    background-color: #f3f4f6;
+  }
+
+  .dropdown-item.fw-bold {
+    color: #111827 !important;
+  }
+
+  .dropdown-item-text {
+    color: #6b7280;
+  }
+
+  .dropdown-menu {
+    padding: 8px 0;
+  }
+
+  .dropdown-item {
+    padding: 10px 16px;
+    border-bottom: 1px solid #f3f4f6;
+    font-size: 13.5px;
+  }
+
+  .dropdown-item:last-child {
+    border-bottom: none;
+  }

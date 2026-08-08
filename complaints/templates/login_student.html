@@ -1,0 +1,140 @@
+{% extends "base.html" %} {% load static %} {% block title %} Hostel Management
+- Student Login{% endblock %} {% block css %}
+<link rel="stylesheet" href="{% static 'style.css' %}" />
+{% endblock css %} {% block body %}
+
+<div class="hm-student-login">
+  <div class="card">
+    <a href="{% url 'register' %}" class="back-link">
+      <svg
+        width="14"
+        height="14"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M19 12H5M12 19l-7-7 7-7" />
+      </svg>
+      Back to role selection
+    </a>
+
+    <div class="icon-circle">
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M22 10 12 5 2 10l10 5 10-5Z"></path>
+        <path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5"></path>
+      </svg>
+    </div>
+
+    <span class="badge">STUDENT ACCESS</span>
+    <h1>Welcome, Student</h1>
+    <p class="subtitle">Sign in to submit and track your complaints</p>
+
+    {% if error %}
+    <div class="error-msg">{{ error }}</div>
+    {% endif %}
+
+    <form method="POST" action="/login_student/">
+      {% csrf_token %}
+      <div class="field">
+        <label for="username">Username</label>
+        <input
+          type="text"
+          id="username"
+          name="username"
+          placeholder="Choose a username"
+          required
+        />
+      </div>
+
+      <div class="field">
+        <label for="studentPassword">Password</label>
+        <div class="password-wrapper">
+          <input
+            type="password"
+            id="studentPassword"
+            name="password"
+            placeholder="Enter your password"
+            required
+          />
+          <button
+            type="button"
+            class="toggle-password"
+            id="togglePassword"
+            aria-label="Show password"
+            aria-pressed="false"
+          >
+            <svg
+              class="eye-icon eye-open"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              style="display: none"
+            >
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+            <svg
+              class="eye-icon eye-closed"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              style="display: block"
+            >
+              <path
+                d="M17.94 17.94A10.94 10.94 0 0 1 12 20c-7 0-11-8-11-8a18.6 18.6 0 0 1 5.06-5.94M9.9 4.24A10.94 10.94 0 0 1 12 4c7 0 11 8 11 8a18.6 18.6 0 0 1-2.16 3.19M14.12 14.12a3 3 0 1 1-4.24-4.24"
+              ></path>
+              <line x1="1" y1="1" x2="23" y2="23"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <a href="/" class="forgot">Forgot password?</a>
+      </div>
+
+      <button type="submit" class="login-submit">Login as Student</button>
+    </form>
+
+    <p class="signup-hint">
+      Don't have an account? <a href="{% url 'register' %}">Sign up here</a>
+    </p>
+  </div>
+</div>
+
+<script>
+  document
+    .getElementById("togglePassword")
+    .addEventListener("click", function () {
+      const passwordInput = document.getElementById("studentPassword");
+      const eyeOpen = this.querySelector(".eye-open");
+      const eyeClosed = this.querySelector(".eye-closed");
+      const isPassword = passwordInput.type === "password";
+
+      passwordInput.type = isPassword ? "text" : "password";
+      eyeOpen.style.display = isPassword ? "block" : "none";
+      eyeClosed.style.display = isPassword ? "none" : "block";
+      this.setAttribute("aria-pressed", isPassword);
+      this.setAttribute(
+        "aria-label",
+        isPassword ? "Hide password" : "Show password",
+      );
+    });
+</script>
+
+{% endblock body %}

@@ -1,0 +1,116 @@
+{% extends "base.html" %} {% load static %} {% block title %} Hostel Management
+- Profile{% endblock %} {% block css %}
+<link rel="stylesheet" href="{% static 'style.css' %}" />
+{% endblock css %} {% block body %}
+
+<div class="hm-profile">
+  <div class="wrap">
+    <a
+      href="{% if request.user.profile.role == 'admin' %}{% url 'dashboard_admin' %}{% else %}{% url 'dashboard_student' %}{% endif %}"
+      class="back-link"
+    >
+      <svg
+        width="14"
+        height="14"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M19 12H5M12 19l-7-7 7-7" />
+      </svg>
+      Back to dashboard
+    </a>
+
+    <div class="card">
+      <div class="profile-head">
+        <div class="avatar">
+          {{
+          request.user.get_full_name|default:request.user.username|first|upper
+          }}
+        </div>
+        <div>
+          <h1>
+            {{ request.user.get_full_name|default:request.user.username }}
+          </h1>
+          <span class="role-badge"
+            >{{ request.user.profile.role|default:"student" }}</span
+          >
+        </div>
+      </div>
+
+      {% if messages %} {% for message in messages %}
+      <div class="success-msg">{{ message }}</div>
+      {% endfor %} {% endif %}
+
+      <form method="POST" action="/profile/">
+        {% csrf_token %}
+
+        <div class="row-2">
+          <div class="field">
+            <label for="first_name">Full Name</label>
+            <input
+              type="text"
+              id="full_name"
+              name="full_name"
+              value="{{ request.user.first_name }}"
+              required
+            />
+          </div>
+
+          <div class="field">
+            <label for="email">Email Address</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              value="{{ request.user.email }}"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="room_number">Room Number</label>
+            <input
+              type="text"
+              id="room_number"
+              name="room_number"
+              value="{{ student.room_number }}"
+            />
+          </div>
+          <div class="field">
+            <label for="phone">Phone Number</label>
+            <input
+              type="text"
+              id="phone"
+              name="phone"
+              value="{{ student.phone }}"
+            />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="username">Username</label>
+          <input
+            type="text"
+            id="username"
+            value="{{ request.user.username }}"
+            disabled
+          />
+        </div>
+
+        <button type="submit" class="btn-save">Save Changes</button>
+      </form>
+
+      <a href="{% url 'password_change' %}" class="change-pw-link"
+        >Change Password</a
+      >
+    </div>
+  </div>
+</div>
+
+{% endblock body %}

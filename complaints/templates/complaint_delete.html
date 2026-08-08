@@ -1,0 +1,40 @@
+{% extends "base.html" %} {% block title %} Hostel Management - Delete
+Complaint{% endblock %} {% load static %} {% block css %}
+<link rel="stylesheet" href="{% static 'style.css' %}" />
+{% endblock css %} {% block body %}
+
+<div class="hm-delete">
+  <div class="card">
+    <div class="icon-circle">
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <polyline points="3 6 5 6 21 6"></polyline>
+        <path
+          d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"
+        ></path>
+      </svg>
+    </div>
+
+    <h1>Delete this complaint?</h1>
+    <p>
+      Are you sure you want to delete
+      <span class="complaint-name">"{{ complaint.title }}"</span>? This action
+      cannot be undone.
+    </p>
+
+    <form method="POST" action="/complaint_delete/{{ complaint.id }}/ ">
+      {% csrf_token %}
+      <div class="actions">
+        <a href="{% url 'my_complaints' %}" class="btn-cancel">Cancel</a>
+        <button type="submit" class="btn-delete">Delete</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+{% endblock body %} {# changes karna padega #}

@@ -1,0 +1,231 @@
+{% extends "base.html" %} {% block title %} Hostel Management - Student
+Dashboard{% endblock %} {% load static %} {% block css %}
+<link rel="stylesheet" href="/static/style.css" />
+{% endblock css %} {% block body %}
+
+<div class="hm-sdash">
+  <div class="wrap">
+    <div class="topbar">
+      <div class="topbar-left">
+        <h1>My Dashboard</h1>
+        <p>
+          Welcome back{% if request.user.get_full_name %}, {{
+          request.user.get_full_name }}{% elif request.user.username %}, {{
+          request.user.username }}{% endif %}
+        </p>
+      </div>
+      <div class="topbar-right">
+        <div class="student-chip">
+          <div class="avatar">
+            {{
+            request.user.get_full_name|default:request.user.username|first|upper
+            }}
+          </div>
+          <div>
+            <div class="name">
+              {{ request.user.get_full_name|default:request.user.username }}
+            </div>
+            <a href="{% url 'profile' %}"> <div class="role">Student</div></a>
+          </div>
+        </div>
+        <a href="{% url 'logout' %}" class="logout-btn">
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+            <polyline points="16 17 21 12 16 7" />
+            <line x1="21" y1="12" x2="9" y2="12" />
+          </svg>
+          Logout
+        </a>
+      </div>
+    </div>
+
+    <div class="cta-banner">
+      <div>
+        <h2>Have an issue to report?</h2>
+        <p>Submit a new complaint and we'll get it resolved</p>
+      </div>
+      <a href="{% url 'raise_complaint' %}" class="cta-btn">
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <line x1="12" y1="5" x2="12" y2="19" />
+          <line x1="5" y1="12" x2="19" y2="12" />
+        </svg>
+        New Complaint
+      </a>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-icon total">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
+            />
+            <polyline points="14 2 14 8 20 8" />
+          </svg>
+        </div>
+        <div class="stat-value">{{ total_count|default:0 }}</div>
+        <div class="stat-label">Total Submitted</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon pending">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <circle cx="12" cy="12" r="10" />
+            <polyline points="12 6 12 12 16 14" />
+          </svg>
+        </div>
+        <div class="stat-value">{{ pending_count|default:0 }}</div>
+        <div class="stat-label">Pending</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon resolved">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+            <polyline points="22 4 12 14.01 9 11.01" />
+          </svg>
+        </div>
+        <div class="stat-value">{{ resolved_count|default:0 }}</div>
+        <div class="stat-label">Resolved</div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h2>My Complaints</h2>
+      </div>
+
+      {% if complaints %} {% for c in complaints %}
+
+      <div class="complaint-item">
+        <div class="complaint-info">
+          <a
+            href="/complaint/{{ c.id }}/"
+            style="color: inherit; text-decoration: none"
+          >
+            <div class="title">{{ c.title }}</div>
+          </a>
+          <div class="meta">
+            {{ c.category|default:"General" }} &middot; {{ c.created_at|date:"M
+            d, Y" }}
+          </div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 10px">
+          <span class="status-pill {{ c.status|slugify }}">
+            {% if c.status == 'Pending' %}Pending {% elif c.status == 'In
+            Progress' %}In Progress {% elif c.status == 'Resolved' %}Resolved {%
+            else %}{{ c.status }} {% endif %}
+          </span>
+
+          {% if c.status == 'Pending' %}
+          <a
+            href="/complaint_edit/{{ c.id }}/"
+            title="Edit"
+            style="
+              width: 32px;
+              height: 32px;
+              border-radius: 8px;
+              border: 1px solid #e5e7eb;
+              background: #fff;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              text-decoration: none;
+            "
+          >
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#4338ca"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"
+              />
+              <path
+                d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"
+              />
+            </svg>
+          </a>
+          <a
+            href="/complaint_delete/{{ c.id }}/"
+            title="Delete"
+            style="
+              width: 32px;
+              height: 32px;
+              border-radius: 8px;
+              border: 1px solid #e5e7eb;
+              background: #fff;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              text-decoration: none;
+            "
+          >
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#dc2626"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <polyline points="3 6 5 6 21 6" />
+              <path
+                d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"
+              />
+            </svg>
+          </a>
+          {% endif %}
+        </div>
+      </div>
+      {% endfor %} {% else %}
+      <div class="empty-state">You haven't submitted any complaints yet.</div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+{% endblock body %}

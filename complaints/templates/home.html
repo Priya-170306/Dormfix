@@ -1,0 +1,347 @@
+{% extends "base.html" %} {% load static %} {% block title %} Hostel
+Management-Home{% endblock %} {% block css %}
+<link rel="stylesheet" href="{% static 'style.css' %}" />
+{% endblock css %} {% block body %}
+
+<div class="hm-login-page">
+  <div class="card">
+    <div class="icon-circle">
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+        <circle cx="9" cy="7" r="4"></circle>
+        <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+      </svg>
+    </div>
+
+    <h1>Hostel Complaint System</h1>
+    <p class="subtitle">Choose your role to continue</p>
+
+    <a href="{% url 'login_admin' %}">
+      <button class="role-btn admin" type="button">
+        <span class="role-icon">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="#fff"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          </svg>
+        </span>
+        <span class="role-text">
+          <div class="title">Login as Admin</div>
+          <div class="desc">Full access to manage complaints</div>
+        </span>
+      </button></a
+    >
+
+    <a href="{% url 'login_student' %}">
+      <button class="role-btn student" type="button">
+        <span class="role-icon">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="#6d28d9"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M22 10 12 5 2 10l10 5 10-5Z"></path>
+            <path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5"></path>
+          </svg>
+        </span>
+        <span class="role-text">
+          <div class="title">Login as Student</div>
+          <div class="desc">Submit and track your complaints</div>
+        </span>
+      </button></a
+    >
+
+    <div class="divider"><span>OR REGISTER</span></div>
+
+    <div class="manual-card">
+      <h2>REGISTER</h2>
+      <p class="sub">Enter your details to the system</p>
+
+      {% if error %}
+      <div
+        style="
+          background: #fef2f2;
+          border: 1px solid #fecaca;
+          color: #b91c1c;
+          font-size: 13.5px;
+          padding: 10px 14px;
+          border-radius: 8px;
+          margin-bottom: 16px;
+        "
+      >
+        {{ error }}
+      </div>
+      {% endif %}
+
+      <form method="POST" action="/register/">
+        {% csrf_token %}
+        <div class="field">
+          <label for="fullName">Full Name</label>
+          <input
+            type="text"
+            id="fullName"
+            name="name"
+            placeholder="Enter your full name"
+            required
+          />
+        </div>
+
+        <div class="field">
+          <label for="username">Username</label>
+          <input
+            type="text"
+            id="username"
+            name="username"
+            placeholder="Choose a username"
+            required
+          />
+        </div>
+
+        <div class="field">
+          <label for="StudentId">Student ID</label>
+          <input
+            type="text"
+            id="StudentId"
+            name="StudentId"
+            placeholder="23BCA0053"
+            required
+          />
+        </div>
+        <div class="field">
+          <label for="room_number">Room Number</label>
+          <input
+            type="text"
+            id="room_number"
+            name="room_number"
+            placeholder="e.g. B-204"
+          />
+        </div>
+        <div class="field">
+          <label for="email">Email Address</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="your.email@example.com"
+            required
+          />
+        </div>
+
+        <div class="field">
+          <label for="phone">Phone Number</label>
+          <input
+            type="text"
+            id="phone"
+            name="phone"
+            placeholder="+91 0000-00-0000"
+            required
+          />
+        </div>
+        <div class="field">
+          <label for="registerPassword">Add Password</label>
+          <div class="password-wrapper">
+            <input
+              type="password"
+              id="registerPassword"
+              name="password"
+              placeholder="Enter your password"
+              required
+            />
+            <button
+              type="button"
+              class="toggle-password"
+              id="togglePassword"
+              aria-label="Show password"
+              aria-pressed="false"
+            >
+              <svg
+                class="eye-icon eye-open"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                style="display: none"
+              >
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+              <svg
+                class="eye-icon eye-closed"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                style="display: block"
+              >
+                <path
+                  d="M17.94 17.94A10.94 10.94 0 0 1 12 20c-7 0-11-8-11-8a18.6 18.6 0 0 1 5.06-5.94M9.9 4.24A10.94 10.94 0 0 1 12 4c7 0 11 8 11 8a18.6 18.6 0 0 1-2.16 3.19M14.12 14.12a3 3 0 1 1-4.24-4.24"
+                ></path>
+                <line x1="1" y1="1" x2="23" y2="23"></line>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="confirm_password">Confirm Password</label>
+          <input
+            type="password"
+            id="confirm_password"
+            name="confirm_password"
+            placeholder="******"
+            required
+          />
+        </div>
+
+        <button type="submit" class="login-submit">REGISTER</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+  document
+    .getElementById("togglePassword")
+    .addEventListener("click", function () {
+      const passwordInput = document.getElementById("registerPassword");
+      const eyeOpen = this.querySelector(".eye-open");
+      const eyeClosed = this.querySelector(".eye-closed");
+      const isPassword = passwordInput.type === "password";
+
+      passwordInput.type = isPassword ? "text" : "password";
+      eyeOpen.style.display = isPassword ? "block" : "none";
+      eyeClosed.style.display = isPassword ? "none" : "block";
+      this.setAttribute("aria-pressed", isPassword);
+      this.setAttribute(
+        "aria-label",
+        isPassword ? "Hide password" : "Show password",
+      );
+    });
+
+  document.addEventListener("DOMContentLoaded", function () {
+    const passwordInput = document.getElementById("registerPassword");
+    const confirmInput = document.getElementById("confirm_password");
+    const phoneInput = document.getElementById("phone");
+    const form = passwordInput.closest("form");
+
+    // --- Password strength meter ---
+    const strengthBar = document.createElement("div");
+    strengthBar.className = "pw-strength-bar";
+    strengthBar.innerHTML = '<div class="pw-strength-fill"></div>';
+    const strengthText = document.createElement("div");
+    strengthText.className = "pw-strength-text";
+    passwordInput
+      .closest(".password-wrapper")
+      .insertAdjacentElement("afterend", strengthText);
+    passwordInput
+      .closest(".password-wrapper")
+      .insertAdjacentElement("afterend", strengthBar);
+
+    function checkPasswordStrength(pw) {
+      let score = 0;
+      if (pw.length >= 8) score++;
+      if (/[A-Z]/.test(pw)) score++;
+      if (/[a-z]/.test(pw)) score++;
+      if (/[0-9]/.test(pw)) score++;
+      if (/[^A-Za-z0-9]/.test(pw)) score++;
+      return score;
+    }
+
+    passwordInput.addEventListener("input", function () {
+      const score = checkPasswordStrength(this.value);
+      const fill = strengthBar.querySelector(".pw-strength-fill");
+      const percents = [0, 20, 40, 60, 80, 100];
+      const colors = [
+        "#e5e7eb",
+        "#dc2626",
+        "#f59e0b",
+        "#f59e0b",
+        "#22c55e",
+        "#16a34a",
+      ];
+      const labels = ["", "Very Weak", "Weak", "Fair", "Good", "Strong"];
+
+      fill.style.width = percents[score] + "%";
+      fill.style.background = colors[score];
+      strengthText.textContent = this.value ? labels[score] : "";
+      strengthText.style.color = colors[score];
+    });
+
+    // --- Confirm password match ---
+    const confirmError = document.createElement("div");
+    confirmError.className = "field-error";
+    confirmError.textContent = "Passwords do not match";
+    confirmInput.insertAdjacentElement("afterend", confirmError);
+
+    function checkMatch() {
+      if (confirmInput.value && confirmInput.value !== passwordInput.value) {
+        confirmError.classList.add("show");
+        confirmInput.setCustomValidity("Passwords do not match");
+      } else {
+        confirmError.classList.remove("show");
+        confirmInput.setCustomValidity("");
+      }
+    }
+    passwordInput.addEventListener("input", checkMatch);
+    confirmInput.addEventListener("input", checkMatch);
+
+    // --- Phone validation ---
+    const phoneError = document.createElement("div");
+    phoneError.className = "field-error";
+    phoneError.textContent = "Enter a valid 10-digit mobile number";
+    phoneInput.insertAdjacentElement("afterend", phoneError);
+
+    phoneInput.addEventListener("input", function () {
+      const valid = /^[6-9][0-9]{9}$/.test(this.value);
+      if (this.value && !valid) {
+        phoneError.classList.add("show");
+        this.setCustomValidity("Invalid phone number");
+      } else {
+        phoneError.classList.remove("show");
+        this.setCustomValidity("");
+      }
+    });
+
+    // --- Block submit if anything invalid ---
+    form.addEventListener("submit", function (e) {
+      checkMatch();
+      const score = checkPasswordStrength(passwordInput.value);
+      if (score < 4) {
+        e.preventDefault();
+        alert(
+          "Please choose a stronger password (at least 8 characters, with uppercase, lowercase, and a number).",
+        );
+        return;
+      }
+      if (confirmInput.value !== passwordInput.value) {
+        e.preventDefault();
+        return;
+      }
+      if (!/^[6-9][0-9]{9}$/.test(phoneInput.value)) {
+        e.preventDefault();
+        alert("Please enter a valid 10-digit mobile number.");
+        return;
+      }
+    });
+  });
+</script>
+
+{% endblock body%}

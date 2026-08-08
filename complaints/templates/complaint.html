@@ -1,0 +1,55 @@
+{% extends "base.html" %} {% load static %} {% block title %} Hostel Management
+- Complaint Details{% endblock %} {% block css %}
+<link rel="stylesheet" href="{% static 'style.css' %}" />
+{% endblock css %} {% block body %}
+
+<div class="hm-detail">
+  <div class="wrap">
+    <a href="{% url 'profile' %}" class="back-link">
+      <svg
+        width="14"
+        height="14"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M19 12H5M12 19l-7-7 7-7" />
+      </svg>
+      Back to dashboard
+    </a>
+
+    <div class="card">
+      <div class="head-row">
+        <h1>{{ complaint.title }}</h1>
+        <span class="status-pill {{ complaint.status|slugify }}"
+          >{{ complaint.status }}</span
+        >
+      </div>
+
+      <div class="meta-row">
+        <span>Category: {{ complaint.category }}</span>
+        <span>Room: {{ complaint.room_number }}</span>
+        <span>Filed: {{ complaint.created_at|date:"M d, Y" }}</span>
+      </div>
+
+      <div class="section-label">Description</div>
+      <p class="description">{{ complaint.description }}</p>
+
+      {% if complaint.status == 'Pending' and not request.user.is_staff %}
+      <div class="actions">
+        <a href="/complaint_edit/{{ complaint.id }}/" class="btn-edit"
+          >Edit Complaint</a
+        >
+        <a href="/complaint_delete/{{ complaint.id }}/" class="btn-delete"
+          >Delete Complaint</a
+        >
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+{% endblock body %}

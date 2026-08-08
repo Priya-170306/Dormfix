@@ -1,0 +1,116 @@
+{% extends "base.html" %} {% block title %} Hostel Management - My Complaints{%
+endblock %} {% load static %} {% block css %}
+<link rel="stylesheet" href="{% static 'style.css' %}" />
+{% endblock css %} {% block body %}
+
+<div class="hm-mycomplaints">
+  <div class="wrap">
+    <a href="{% url 'dashboard_student' %}" class="back-link">
+      <svg
+        width="14"
+        height="14"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M19 12H5M12 19l-7-7 7-7" />
+      </svg>
+      Back to dashboard
+    </a>
+    <div class="card">
+      <div class="card-header-row">
+        <div>
+          <h1>My Complaints</h1>
+          <p>Track and manage the complaints you've submitted</p>
+        </div>
+
+        <a href="{% url 'raise_complaint' %}" class="new-btn">
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <line x1="12" y1="5" x2="12" y2="19" />
+            <line x1="5" y1="12" x2="19" y2="12" />
+          </svg>
+          New Complaint
+        </a>
+      </div>
+
+      <div class="panel">
+        {% if complaints and complaints|length > 0 %} {% for c in complaints %}
+        <div class="complaint-item">
+          <div class="complaint-info">
+            <div class="title">{{ c.title }}</div>
+            <div class="meta">
+              {{ c.get_category_display }} &middot; Room {{
+              c.room_number|default:"—" }} &middot; {{ c.created_at|date:"M d,
+              Y" }}
+            </div>
+          </div>
+          <div class="row-right">
+            <span class="status-pill {{ c.status }}">
+              {% if c.status == 'pending' %}Pending {% elif c.status ==
+              'in_progress' %}In Progress {% elif c.status == 'resolved'
+              %}Resolved {% else %}{{ c.status }} {% endif %}
+            </span>
+
+            <a
+              href="{% url 'complaint_edit' c.id %}"
+              class="icon-btn edit {% if c.status != 'Pending' %}disabled{% endif %}"
+              title="Edit"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"
+                />
+                <path
+                  d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"
+                />
+              </svg>
+            </a>
+
+            <a
+              href="{% url 'complaint_delete' c.id %}"
+              class="icon-btn delete"
+              title="Delete"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <polyline points="3 6 5 6 21 6" />
+                <path
+                  d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"
+                />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        {% endfor %} {% else %}
+        <div class="empty-state">You haven't raised any complaints yet.</div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock body %}

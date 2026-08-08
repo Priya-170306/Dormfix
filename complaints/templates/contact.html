@@ -1,0 +1,95 @@
+{% extends "base.html" %} {% block title %}Contact | DormFix{% endblock %} {%
+block body %}
+
+<div class="container py-5">
+  <div class="text-center mb-5">
+    <h1 class="fw-bold display-5">Contact Us</h1>
+    <p class="text-muted">
+      Have a question or need assistance? Get in touch with us.
+    </p>
+  </div>
+
+  <div class="row g-4 justify-content-center">
+    <!-- Contact Information -->
+    <div class="col-md-4 col-lg-4">
+      <div class="card shadow-sm border-0 h-100">
+        <div class="card-body p-4">
+          <h3 class="mb-4">Contact Information</h3>
+
+          <p><strong>📧 Email</strong><br />mistrypriya1703@gmail.com</p>
+
+          <p>
+            <strong>💼 LinkedIn</strong><br />
+            <a
+              href="https://www.linkedin.com/in/priya-mistry-2006p/"
+              target="_blank"
+            >
+              linkedin.com/in/priya-mistry-2006p/
+            </a>
+          </p>
+
+          <p>
+            <strong>📍 Address</strong><br />
+
+            Vadodara, Gujarat, India
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contact Form -->
+    <div class="col-md-8 col-lg-7">
+      <div class="card shadow-sm border-0">
+        <div class="card-body p-4">
+          <h3 class="mb-4">Send Us a Message</h3>
+
+          {% if success %}
+          <div class="alert alert-success">{{ success }}</div>
+          {% endif %} {% if error %}
+          <div class="alert alert-danger">{{ error }}</div>
+          {% endif %}
+
+          <form method="POST" action="/contact/">
+            {% csrf_token %}
+
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Full Name</label>
+                <input type="text" name="name" class="form-control" required />
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Email Address</label>
+                <input
+                  type="email"
+                  name="email"
+                  class="form-control"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Subject</label>
+              <input type="text" name="subject" class="form-control" required />
+            </div>
+
+            <div class="mb-4">
+              <label class="form-label">Message</label>
+              <textarea
+                rows="6"
+                name="message"
+                class="form-control"
+                required
+              ></textarea>
+            </div>
+
+            <button class="btn btn-primary">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
