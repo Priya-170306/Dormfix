@@ -13,17 +13,17 @@ https://docs.djangoproject.com/en/6.0/ref/settings/
 from django.contrib.messages import constants as messages
 from pathlib import Path
 import os
+from dotenv import load_dotenv
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
-
+load_dotenv(BASE_DIR / ".env")
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.0/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = "django-insecure-onp$3v+b=-)bwu!h_$o$j0g2t^q!$&9)tunbp2%vtlcre6a)l2"
-
+SECRET_KEY = os.getenv("SECRET_KEY")
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
@@ -118,11 +118,9 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/6.0/howto/static-files/
 
-STATIC_URL = "static/"
+STATIC_URL = "/static/"
 
 # Added manually
-STATICFILES_DIRS = [os.path.join(BASE_DIR, "static")]
-
 MESSAGE_TAGS = {
     messages.ERROR: "danger",
 }
