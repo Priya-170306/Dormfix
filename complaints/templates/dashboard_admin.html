@@ -12,15 +12,9 @@ Dashboard{% endblock %} {% load static %} {% block css %}
       </div>
       <div class="topbar-right">
         <div class="admin-chip">
-          <div class="avatar">
-            {{
-            request.user.get_full_name|default:request.user.username|first|upper
-            }}
-          </div>
+<div class="avatar">{{ request.user.get_full_name|default:request.user.username|first|upper }}</div>
           <div>
-            <div class="name">
-              {{ request.user.get_full_name|default:request.user.username }}
-            </div>
+<div class="name">{{ request.user.get_full_name|default:request.user.username }}</div>
             <div class="role">Administrator</div>
           </div>
         </div>
